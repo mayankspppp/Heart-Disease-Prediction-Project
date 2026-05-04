@@ -88,6 +88,7 @@ col_to_scale = ['age', 'trestbps', 'chol', 'thalach', 'oldpeak']
 dataset[col_to_scale] = s_sc.fit_transform(dataset[col_to_scale])
 
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+from sklearn.model_selection import train_test_split
 
 def print_score(clf, X_train, y_train, X_test, y_test, train=True):
     if train:
@@ -109,7 +110,6 @@ def print_score(clf, X_train, y_train, X_test, y_test, train=True):
         print(f"CLASSIFICATION REPORT:\n{clf_report}")
         print("_______________________________________________")
         print(f"Confusion Matrix: \n {confusion_matrix(y_test, pred)}\n")
-        from sklearn.model_selection import train_test_split
 
 X = dataset.drop('target', axis=1)
 y = dataset.target
