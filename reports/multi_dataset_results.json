@@ -1,0 +1,801 @@
+{
+  "created_at_utc": "2026-12-02T06:59:25.395921+00:00",
+  "model": "Logistic Regression",
+  "configuration": {
+    "random_state": 42,
+    "threshold": 0.5,
+    "holdout_fraction": 0.25,
+    "preprocessing": "median/mode imputation, standard scaling for numeric, one-hot categorical",
+    "external_validation_tuning": "none"
+  },
+  "provenance": {
+    "uci_heart_disease": {
+      "repository_url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+      "download_url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
+      "doi": "10.24432/C52P4X",
+      "archive_path": "data/raw/uci_heart_disease/heart_disease.zip",
+      "sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+      "downloaded_at_utc": "2026-12-02T06:52:49.316953+00:00",
+      "license": "The UCI dataset API metadata inspected for this project did not specify a dataset-specific license. Consult the UCI repository and original dataset documentation before redistribution."
+    },
+    "uci_statlog_heart": {
+      "repository_url": "https://archive.ics.uci.edu/dataset/145/statlog+heart",
+      "download_url": "https://archive.ics.uci.edu/static/public/145/statlog+heart.zip",
+      "doi": "10.24432/C57303",
+      "archive_path": "data/raw/uci_statlog_heart/statlog_heart.zip",
+      "sha256": "04e44018af4f4b32008029fbfb1079e112d3b372bb032dd1ae361c74d7528b2c",
+      "downloaded_at_utc": "2026-12-02T06:52:50.181289+00:00",
+      "license": "The UCI dataset API metadata inspected for this project did not specify a dataset-specific license. Consult the UCI repository and original dataset documentation before redistribution."
+    },
+    "existing_cleveland": {
+      "repository_url": null,
+      "data_path": "heart.csv",
+      "provenance": "Project-provided Cleveland-derived CSV; source file preserved unchanged.",
+      "license": "Not specified in project materials."
+    }
+  },
+  "dataset_profiles": {
+    "existing_cleveland": {
+      "source": "existing_cleveland",
+      "site": "Cleveland (project-provided CSV)",
+      "records_received": 303,
+      "records_with_missing_target_excluded": 0,
+      "records_after_duplicate_removal": 302,
+      "duplicate_rows_removed": 1,
+      "conflicting_feature_rows_removed": 0,
+      "missing_values_before_cleaning": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 0,
+        "thal": 0,
+        "target": 0
+      },
+      "missing_values_after_range_validation": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 4,
+        "thal": 2
+      },
+      "invalid_values_set_missing": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 0,
+        "thal": 0,
+        "target": 0
+      },
+      "known_source_sentinels_set_missing": {
+        "ca=4": 5,
+        "thal=0": 2
+      },
+      "target_distribution": {
+        "0": 164,
+        "1": 138
+      },
+      "target_encoding_after_harmonization": "0=no detected disease; 1=source label indicates disease present"
+    },
+    "cleveland": {
+      "source": "uci_heart_disease",
+      "site": "cleveland",
+      "records_received": 303,
+      "records_with_missing_target_excluded": 0,
+      "records_after_duplicate_removal": 303,
+      "duplicate_rows_removed": 0,
+      "conflicting_feature_rows_removed": 0,
+      "missing_values_before_cleaning": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 4,
+        "thal": 2,
+        "target": 0
+      },
+      "missing_values_after_range_validation": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 4,
+        "thal": 2
+      },
+      "invalid_values_set_missing": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 0,
+        "thal": 0,
+        "target": 0
+      },
+      "known_source_sentinels_set_missing": {},
+      "target_distribution": {
+        "0": 164,
+        "1": 139
+      },
+      "target_encoding_after_harmonization": "0=no detected disease; 1=source label indicates disease present"
+    },
+    "hungarian": {
+      "source": "uci_heart_disease",
+      "site": "hungarian",
+      "records_received": 294,
+      "records_with_missing_target_excluded": 0,
+      "records_after_duplicate_removal": 293,
+      "duplicate_rows_removed": 1,
+      "conflicting_feature_rows_removed": 0,
+      "missing_values_before_cleaning": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 1,
+        "chol": 23,
+        "fbs": 8,
+        "restecg": 1,
+        "thalach": 1,
+        "exang": 1,
+        "oldpeak": 0,
+        "slope": 190,
+        "ca": 291,
+        "thal": 266,
+        "target": 0
+      },
+      "missing_values_after_range_validation": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 1,
+        "chol": 22,
+        "fbs": 8,
+        "restecg": 1,
+        "thalach": 1,
+        "exang": 1,
+        "oldpeak": 0,
+        "slope": 189,
+        "ca": 290,
+        "thal": 265
+      },
+      "invalid_values_set_missing": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 0,
+        "thal": 0,
+        "target": 0
+      },
+      "known_source_sentinels_set_missing": {},
+      "target_distribution": {
+        "0": 187,
+        "1": 106
+      },
+      "target_encoding_after_harmonization": "0=no detected disease; 1=source label indicates disease present"
+    },
+    "switzerland": {
+      "source": "uci_heart_disease",
+      "site": "switzerland",
+      "records_received": 123,
+      "records_with_missing_target_excluded": 0,
+      "records_after_duplicate_removal": 123,
+      "duplicate_rows_removed": 0,
+      "conflicting_feature_rows_removed": 0,
+      "missing_values_before_cleaning": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 2,
+        "chol": 0,
+        "fbs": 75,
+        "restecg": 1,
+        "thalach": 1,
+        "exang": 1,
+        "oldpeak": 6,
+        "slope": 17,
+        "ca": 118,
+        "thal": 52,
+        "target": 0
+      },
+      "missing_values_after_range_validation": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 2,
+        "chol": 123,
+        "fbs": 75,
+        "restecg": 1,
+        "thalach": 1,
+        "exang": 1,
+        "oldpeak": 17,
+        "slope": 17,
+        "ca": 118,
+        "thal": 52
+      },
+      "invalid_values_set_missing": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 123,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 11,
+        "slope": 0,
+        "ca": 0,
+        "thal": 0,
+        "target": 0
+      },
+      "known_source_sentinels_set_missing": {},
+      "target_distribution": {
+        "0": 8,
+        "1": 115
+      },
+      "target_encoding_after_harmonization": "0=no detected disease; 1=source label indicates disease present"
+    },
+    "long_beach_va": {
+      "source": "uci_heart_disease",
+      "site": "long_beach_va",
+      "records_received": 200,
+      "records_with_missing_target_excluded": 0,
+      "records_after_duplicate_removal": 199,
+      "duplicate_rows_removed": 1,
+      "conflicting_feature_rows_removed": 0,
+      "missing_values_before_cleaning": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 56,
+        "chol": 7,
+        "fbs": 7,
+        "restecg": 0,
+        "thalach": 53,
+        "exang": 53,
+        "oldpeak": 56,
+        "slope": 102,
+        "ca": 198,
+        "thal": 166,
+        "target": 0
+      },
+      "missing_values_after_range_validation": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 57,
+        "chol": 56,
+        "fbs": 7,
+        "restecg": 0,
+        "thalach": 53,
+        "exang": 53,
+        "oldpeak": 57,
+        "slope": 101,
+        "ca": 197,
+        "thal": 165
+      },
+      "invalid_values_set_missing": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 1,
+        "chol": 49,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 1,
+        "slope": 0,
+        "ca": 0,
+        "thal": 0,
+        "target": 0
+      },
+      "known_source_sentinels_set_missing": {},
+      "target_distribution": {
+        "0": 51,
+        "1": 148
+      },
+      "target_encoding_after_harmonization": "0=no detected disease; 1=source label indicates disease present"
+    },
+    "statlog": {
+      "source": "uci_statlog_heart",
+      "site": "Statlog",
+      "records_received": 270,
+      "records_with_missing_target_excluded": 0,
+      "records_after_duplicate_removal": 270,
+      "duplicate_rows_removed": 0,
+      "conflicting_feature_rows_removed": 0,
+      "missing_values_before_cleaning": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 0,
+        "thal": 0,
+        "target": 0
+      },
+      "missing_values_after_range_validation": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 0,
+        "thal": 0
+      },
+      "invalid_values_set_missing": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 0,
+        "thal": 0,
+        "target": 0
+      },
+      "known_source_sentinels_set_missing": {},
+      "target_distribution": {
+        "0": 150,
+        "1": 120
+      },
+      "target_encoding_after_harmonization": "0=no detected disease; 1=source label indicates disease present"
+    }
+  },
+  "cross_dataset_overlaps": {
+    "existing_cleveland::cleveland": {
+      "exact_complete_feature_records": 164,
+      "matching_target_records": 164
+    },
+    "existing_cleveland::statlog": {
+      "exact_complete_feature_records": 148,
+      "matching_target_records": 148
+    },
+    "cleveland::statlog": {
+      "exact_complete_feature_records": 270,
+      "matching_target_records": 270
+    }
+  },
+  "experiments": {
+    "A_existing_cleveland_holdout": {
+      "records": 76,
+      "target_distribution": {
+        "0": 41,
+        "1": 35
+      },
+      "threshold": 0.5,
+      "accuracy": 0.8421052631578947,
+      "precision": 0.8484848484848485,
+      "recall": 0.8,
+      "sensitivity": 0.8,
+      "specificity": 0.8780487804878049,
+      "f1": 0.8235294117647058,
+      "roc_auc": 0.9337979094076656,
+      "pr_auc": 0.932204791348806,
+      "confusion_matrix": [
+        [
+          36,
+          5
+        ],
+        [
+          7,
+          28
+        ]
+      ],
+      "calibration": {
+        "brier_score": 0.10766120090719344,
+        "log_loss": 0.34922553185693217,
+        "expected_calibration_error_10_bins": 0.12879017597492437,
+        "note": "Calibration metrics are dataset-dependent estimates, not evidence of clinical calibration."
+      }
+    },
+    "B_cleveland_hungarian_external_validation": {
+      "training_records_after_deduplication": 596,
+      "training_target_distribution": {
+        "0": 351,
+        "1": 245
+      },
+      "training_deduplication": {
+        "conflicting_feature_rows_removed": 0,
+        "duplicate_feature_target_rows_removed": 0
+      },
+      "external_sites": {
+        "switzerland": {
+          "records": 123,
+          "target_distribution": {
+            "0": 8,
+            "1": 115
+          },
+          "threshold": 0.5,
+          "accuracy": 0.6097560975609756,
+          "precision": 0.971830985915493,
+          "recall": 0.6,
+          "sensitivity": 0.6,
+          "specificity": 0.75,
+          "f1": 0.7419354838709677,
+          "roc_auc": 0.7934782608695652,
+          "pr_auc": 0.9794147233058987,
+          "confusion_matrix": [
+            [
+              6,
+              2
+            ],
+            [
+              46,
+              69
+            ]
+          ],
+          "calibration": {
+            "brier_score": 0.24852692938708948,
+            "log_loss": 0.7102383368154487,
+            "expected_calibration_error_10_bins": 0.3927423866244512,
+            "note": "Calibration metrics are dataset-dependent estimates, not evidence of clinical calibration."
+          },
+          "training_overlap_records_excluded": 0,
+          "evaluation_type": "external validation; no tuning on this site"
+        },
+        "long_beach_va": {
+          "records": 199,
+          "target_distribution": {
+            "0": 51,
+            "1": 148
+          },
+          "threshold": 0.5,
+          "accuracy": 0.6231155778894473,
+          "precision": 0.8842105263157894,
+          "recall": 0.5675675675675675,
+          "sensitivity": 0.5675675675675675,
+          "specificity": 0.7843137254901961,
+          "f1": 0.691358024691358,
+          "roc_auc": 0.7245627980922099,
+          "pr_auc": 0.8691217618460009,
+          "confusion_matrix": [
+            [
+              40,
+              11
+            ],
+            [
+              64,
+              84
+            ]
+          ],
+          "calibration": {
+            "brier_score": 0.23654846791224016,
+            "log_loss": 0.6711844730491772,
+            "expected_calibration_error_10_bins": 0.24509090871225092,
+            "note": "Calibration metrics are dataset-dependent estimates, not evidence of clinical calibration."
+          },
+          "training_overlap_records_excluded": 0,
+          "evaluation_type": "external validation; no tuning on this site"
+        }
+      }
+    },
+    "C_individual_dataset_out_of_fold_comparison": {
+      "existing_cleveland": {
+        "records": 302,
+        "target_distribution": {
+          "0": 164,
+          "1": 138
+        },
+        "threshold": 0.5,
+        "accuracy": 0.8509933774834437,
+        "precision": 0.8549618320610687,
+        "recall": 0.8115942028985508,
+        "sensitivity": 0.8115942028985508,
+        "specificity": 0.8841463414634146,
+        "f1": 0.8327137546468402,
+        "roc_auc": 0.9137504418522446,
+        "pr_auc": 0.9120981159155057,
+        "confusion_matrix": [
+          [
+            145,
+            19
+          ],
+          [
+            26,
+            112
+          ]
+        ],
+        "calibration": {
+          "brier_score": 0.11106038420152885,
+          "log_loss": 0.3659120226105342,
+          "expected_calibration_error_10_bins": 0.04547655280610501,
+          "note": "Calibration metrics are dataset-dependent estimates, not evidence of clinical calibration."
+        },
+        "cross_validation_folds": 5,
+        "evaluation_type": "out-of-fold predictions; no external dataset used for fitting"
+      },
+      "cleveland": {
+        "records": 303,
+        "target_distribution": {
+          "0": 164,
+          "1": 139
+        },
+        "threshold": 0.5,
+        "accuracy": 0.8448844884488449,
+        "precision": 0.8484848484848485,
+        "recall": 0.8057553956834532,
+        "sensitivity": 0.8057553956834532,
+        "specificity": 0.8780487804878049,
+        "f1": 0.8265682656826568,
+        "roc_auc": 0.9147218810317601,
+        "pr_auc": 0.9129727272748438,
+        "confusion_matrix": [
+          [
+            144,
+            20
+          ],
+          [
+            27,
+            112
+          ]
+        ],
+        "calibration": {
+          "brier_score": 0.11436538328589652,
+          "log_loss": 0.36555002695558203,
+          "expected_calibration_error_10_bins": 0.043272501102915306,
+          "note": "Calibration metrics are dataset-dependent estimates, not evidence of clinical calibration."
+        },
+        "cross_validation_folds": 5,
+        "evaluation_type": "out-of-fold predictions; no external dataset used for fitting"
+      },
+      "hungarian": {
+        "records": 293,
+        "target_distribution": {
+          "0": 187,
+          "1": 106
+        },
+        "threshold": 0.5,
+        "accuracy": 0.8225255972696246,
+        "precision": 0.7368421052631579,
+        "recall": 0.7924528301886793,
+        "sensitivity": 0.7924528301886793,
+        "specificity": 0.839572192513369,
+        "f1": 0.7636363636363637,
+        "roc_auc": 0.9166078095045909,
+        "pr_auc": 0.8627951626908749,
+        "confusion_matrix": [
+          [
+            157,
+            30
+          ],
+          [
+            22,
+            84
+          ]
+        ],
+        "calibration": {
+          "brier_score": 0.11514731156685182,
+          "log_loss": 0.3682949563700093,
+          "expected_calibration_error_10_bins": 0.08066254349993765,
+          "note": "Calibration metrics are dataset-dependent estimates, not evidence of clinical calibration."
+        },
+        "cross_validation_folds": 5,
+        "evaluation_type": "out-of-fold predictions; no external dataset used for fitting"
+      },
+      "switzerland": {
+        "records": 123,
+        "target_distribution": {
+          "0": 8,
+          "1": 115
+        },
+        "threshold": 0.5,
+        "accuracy": 0.8292682926829268,
+        "precision": 0.9607843137254902,
+        "recall": 0.8521739130434782,
+        "sensitivity": 0.8521739130434782,
+        "specificity": 0.5,
+        "f1": 0.9032258064516129,
+        "roc_auc": 0.7293478260869566,
+        "pr_auc": 0.9711720183769104,
+        "confusion_matrix": [
+          [
+            4,
+            4
+          ],
+          [
+            17,
+            98
+          ]
+        ],
+        "calibration": {
+          "brier_score": 0.12989508345922282,
+          "log_loss": 0.4219075858526856,
+          "expected_calibration_error_10_bins": 0.17064938254800835,
+          "note": "Calibration metrics are dataset-dependent estimates, not evidence of clinical calibration."
+        },
+        "cross_validation_folds": 5,
+        "evaluation_type": "out-of-fold predictions; no external dataset used for fitting"
+      },
+      "long_beach_va": {
+        "records": 199,
+        "target_distribution": {
+          "0": 51,
+          "1": 148
+        },
+        "threshold": 0.5,
+        "accuracy": 0.6381909547738693,
+        "precision": 0.8166666666666667,
+        "recall": 0.6621621621621622,
+        "sensitivity": 0.6621621621621622,
+        "specificity": 0.5686274509803921,
+        "f1": 0.7313432835820896,
+        "roc_auc": 0.6719660837307897,
+        "pr_auc": 0.8291793580377735,
+        "confusion_matrix": [
+          [
+            29,
+            22
+          ],
+          [
+            50,
+            98
+          ]
+        ],
+        "calibration": {
+          "brier_score": 0.22493267722199106,
+          "log_loss": 0.6495922791954359,
+          "expected_calibration_error_10_bins": 0.20887806133076445,
+          "note": "Calibration metrics are dataset-dependent estimates, not evidence of clinical calibration."
+        },
+        "cross_validation_folds": 5,
+        "evaluation_type": "out-of-fold predictions; no external dataset used for fitting"
+      },
+      "statlog": {
+        "records": 270,
+        "target_distribution": {
+          "0": 150,
+          "1": 120
+        },
+        "threshold": 0.5,
+        "accuracy": 0.8444444444444444,
+        "precision": 0.819672131147541,
+        "recall": 0.8333333333333334,
+        "sensitivity": 0.8333333333333334,
+        "specificity": 0.8533333333333334,
+        "f1": 0.8264462809917356,
+        "roc_auc": 0.898611111111111,
+        "pr_auc": 0.8914470242774318,
+        "confusion_matrix": [
+          [
+            128,
+            22
+          ],
+          [
+            20,
+            100
+          ]
+        ],
+        "calibration": {
+          "brier_score": 0.1250710191968549,
+          "log_loss": 0.403446601546427,
+          "expected_calibration_error_10_bins": 0.09066414800394988,
+          "note": "Calibration metrics are dataset-dependent estimates, not evidence of clinical calibration."
+        },
+        "cross_validation_folds": 5,
+        "evaluation_type": "out-of-fold predictions; no external dataset used for fitting"
+      }
+    },
+    "D_statlog_separate_holdout": {
+      "evaluation": {
+        "records": 68,
+        "target_distribution": {
+          "0": 38,
+          "1": 30
+        },
+        "threshold": 0.5,
+        "accuracy": 0.8970588235294118,
+        "precision": 0.8484848484848485,
+        "recall": 0.9333333333333333,
+        "sensitivity": 0.9333333333333333,
+        "specificity": 0.868421052631579,
+        "f1": 0.8888888888888888,
+        "roc_auc": 0.9377192982456141,
+        "pr_auc": 0.9080293640127584,
+        "confusion_matrix": [
+          [
+            33,
+            5
+          ],
+          [
+            2,
+            28
+          ]
+        ],
+        "calibration": {
+          "brier_score": 0.09774588025406265,
+          "log_loss": 0.3403118794370777,
+          "expected_calibration_error_10_bins": 0.11241998947300215,
+          "note": "Calibration metrics are dataset-dependent estimates, not evidence of clinical calibration."
+        }
+      },
+      "cross_dataset_exact_overlap": {
+        "existing_cleveland::statlog": {
+          "exact_complete_feature_records": 148,
+          "matching_target_records": 148
+        },
+        "cleveland::statlog": {
+          "exact_complete_feature_records": 270,
+          "matching_target_records": 270
+        }
+      },
+      "note": "Statlog is reported as a within-dataset holdout. Exact overlap checks are informative only; the source documentation describes it as similar to the UCI Heart Disease data, so it is not claimed to be independent."
+    }
+  },
+  "limitations": [
+    "Datasets are small and historically collected; no contemporary clinical validation.",
+    "Site populations and measurement practices differ; metrics are not directly interchangeable.",
+    "Exact feature overlap does not establish patient identity or independence.",
+    "The local heart.csv is Cleveland-derived; it is not independent from UCI Cleveland.",
+    "Probability calibration metrics on small datasets are imprecise and not clinical calibration evidence."
+  ]
+}

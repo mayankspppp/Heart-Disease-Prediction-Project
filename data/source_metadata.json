@@ -1,0 +1,20 @@
+{
+  "uci_heart_disease": {
+    "repository_url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+    "download_url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
+    "doi": "10.24432/C52P4X",
+    "archive_path": "data/raw/uci_heart_disease/heart_disease.zip",
+    "sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+    "downloaded_at_utc": "2026-12-02T06:52:49.316953+00:00",
+    "license": "The UCI dataset API metadata inspected for this project did not specify a dataset-specific license. Consult the UCI repository and original dataset documentation before redistribution."
+  },
+  "uci_statlog_heart": {
+    "repository_url": "https://archive.ics.uci.edu/dataset/145/statlog+heart",
+    "download_url": "https://archive.ics.uci.edu/static/public/145/statlog+heart.zip",
+    "doi": "10.24432/C57303",
+    "archive_path": "data/raw/uci_statlog_heart/statlog_heart.zip",
+    "sha256": "04e44018af4f4b32008029fbfb1079e112d3b372bb032dd1ae361c74d7528b2c",
+    "downloaded_at_utc": "2026-12-02T06:52:50.181289+00:00",
+    "license": "The UCI dataset API metadata inspected for this project did not specify a dataset-specific license. Consult the UCI repository and original dataset documentation before redistribution."
+  }
+}
